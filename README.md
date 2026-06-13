@@ -1,165 +1,82 @@
-# VocaFlow
+# VocaFlow Android
 
-쇼츠처럼 가볍게 넘기며 외우는 영어 단어 학습 iOS 앱입니다.
+VocaFlow는 카드 스와이프와 타이핑 퀴즈로 영어 단어를 반복 학습하는 Android 앱입니다.
 
-## 프로젝트 정보
-
-- 이름: 장원준
-- 학번: 1971293
-- 전공트랙: 모바일 SW / 웹공학
-## 소개 영상
-
-앱 시연과 주요 기능 설명은 아래 영상을 통해 확인할 수 있습니다. 이미지를 클릭하면 유튜브 영상으로 이동합니다.
-
-[![VocaFlow 소개 영상](https://img.youtube.com/vi/RiyKMvYYyh8/hqdefault.jpg)](https://youtu.be/RiyKMvYYyh8)
-
-## 개발 의도
-
-VocaFlow는 지루하게 느껴지는 영어 단어 암기를 더 가볍고 익숙한 방식으로 바꾸기 위해 기획한 앱입니다.
-
-기존의 단어 학습은 긴 단어 목록을 반복해서 보는 방식이 많아, 학습을 시작하기 전부터 부담이 생기기 쉽습니다. 그래서 현재 많은 사람들이 익숙하게 사용하는 쇼츠나 릴스의 짧고 빠른 넘김 경험에서 아이디어를 얻었습니다.
-
-사용자는 단어 카드를 하나씩 확인하고, 위아래 스와이프만으로 외운 단어와 다시 볼 단어를 구분할 수 있습니다. 핵심은 긴 시간 공부하는 것이 아니라, 짧게 시작하고 반복할 수 있는 부담 없는 학습 루틴을 만드는 것입니다.
-
-## 프로젝트 개요
-
-VocaFlow는 영어 단어를 카드 학습과 직접 입력 퀴즈로 반복 학습할 수 있도록 만든 iOS 앱입니다.
-
-앱의 핵심 문장은 다음과 같습니다.
-
-> 외운 단어는 넘기고, 모르는 단어는 다시 만나게 한다.
-
-단어장을 한 번에 모두 외우는 방식이 아니라 세션 단위로 나누어 학습하며, 모르는 단어는 다시 학습 큐에 들어가도록 구성했습니다. 이를 통해 사용자는 짧은 시간에도 부담 없이 학습을 시작하고, 헷갈리는 단어를 자연스럽게 반복 복습할 수 있습니다.
+이 폴더는 기존 iPhone용 Swift/UIKit 프로젝트를 Android 네이티브 앱으로 옮기는 작업 공간입니다. 현재 Android 앱은 외부 UI 라이브러리 없이 Java `Activity`, 동적 View 구성, `SharedPreferences` 저장소로 구현되어 Android Studio에서 바로 열 수 있는 구조를 갖습니다.
 
 ## 주요 기능
 
-### 1. 카드 기반 스와이프 학습
+- 빠른 학습 단어장을 선택하고 다음 미완료 세션부터 학습
+- 카드 학습: 카드를 탭해 뜻/발음/예문 확인, 위로 스와이프 또는 버튼으로 외움 처리, 아래로 스와이프 또는 버튼으로 다시 보기 처리
+- 다시 보기 단어는 같은 세션 큐에 다시 삽입
+- 마지막 카드 동작 되돌리기
+- 타이핑 퀴즈: 뜻을 직접 입력하고 정답/오답/모르겠음에 따라 학습 상태 기록
+- 세션 완료 기록과 연속 학습일 표시
+- D-day 이름과 목표일 설정
+- CSV 단어장 가져오기
+- 단어장 목록, 단어 목록, 빠른 학습 단어장 지정, 커스텀 단어장 이름 변경/삭제
+- 학습 기록 초기화
 
-- 단어 카드가 한 장씩 표시됩니다.
-- 카드를 터치하면 뜻, 발음, 예문, 예문 해석을 확인할 수 있습니다.
-- 위로 스와이프하면 암기 완료 단어로 처리됩니다.
-- 아래로 스와이프하면 다시 보기 단어로 처리됩니다.
-- 다시 보기 단어는 학습 큐에 다시 삽입되어 같은 세션 안에서 다시 등장합니다.
-- 마지막 카드 동작을 되돌릴 수 있습니다.
+## Android 프로젝트 구조
 
-### 2. 직접 입력형 타이핑 퀴즈
+```text
+settings.gradle
+build.gradle
+app/
+  build.gradle
+  src/main/
+    AndroidManifest.xml
+    java/com/vocaflow/android/MainActivity.java
+    res/
+legacy-ios/
+  SwipeWordStudy/
+  SwipeWordStudy.xcodeproj/
+```
 
-- 단어와 예문을 보고 뜻을 직접 입력합니다.
-- 정답이면 암기 완료 단어로 처리됩니다.
-- 오답이거나 모르겠음을 선택하면 다시 보기 단어로 처리됩니다.
-- 틀린 단어는 문제 큐에 다시 삽입되어 반복 출제됩니다.
-- 퀴즈가 끝나면 학습 결과를 확인할 수 있습니다.
+`legacy-ios`에는 마이그레이션 참고용 iPhone 원본 프로젝트가 보관되어 있습니다. Android 앱의 실행 프로젝트는 루트의 Gradle 설정과 `app/` 모듈입니다.
 
-### 3. 단어장 관리
-
-- 기본 단어장을 제공합니다.
-- CSV 파일을 불러와 사용자 단어장을 추가할 수 있습니다.
-- 단어장 이름 변경, 삭제, 순서 변경이 가능합니다.
-- 빠른 학습에 사용할 단어장을 지정할 수 있습니다.
-- 단어장별로 세션 완료 현황을 확인할 수 있습니다.
-
-### 4. 세션 단위 학습
-
-- 긴 단어장을 일정한 단어 수의 세션으로 나누어 학습합니다.
-- 세션당 단어 수는 설정 화면에서 조절할 수 있습니다.
-- 완료한 세션은 기록으로 저장됩니다.
-- 홈 화면에서 다음에 학습할 세션을 바로 시작할 수 있습니다.
-
-### 5. 학습 보조 기능
-
-- D-day 이름과 날짜를 설정할 수 있습니다.
-- 연속 학습일을 확인할 수 있습니다.
-- 단어 검색과 상태별 필터링을 지원합니다.
-- 전체 학습 기록을 초기화할 수 있습니다.
-
-## 화면 구성
-
-### 홈 화면
-
-- VocaFlow의 시작 화면입니다.
-- 빠른 학습 단어장과 다음 세션을 보여줍니다.
-- 카드 학습과 타이핑 퀴즈를 바로 시작할 수 있습니다.
-- D-day와 연속 학습일을 확인할 수 있습니다.
-
-### 카드 학습 화면
-
-- 단어 카드 중심의 학습 화면입니다.
-- 카드 터치로 정답 정보를 확인합니다.
-- 위로 스와이프하면 암기 완료, 아래로 스와이프하면 다시 보기로 처리됩니다.
-- 진행률과 학습 상태를 함께 보여줍니다.
-
-### 타이핑 퀴즈 화면
-
-- 단어의 뜻을 직접 입력하는 복습 화면입니다.
-- 정답, 오답, 모르겠음 결과에 따라 단어 상태가 변경됩니다.
-- 오답 단어는 다시 출제되어 반복 학습이 이루어집니다.
-
-### 결과 화면
-
-- 전체 학습 단어 수를 보여줍니다.
-- 암기한 단어 수를 보여줍니다.
-- 다시 볼 단어 수를 보여줍니다.
-- 암기 비율을 보여줍니다.
-
-### 단어장 화면
-
-- 기본 단어장과 사용자 추가 단어장을 확인합니다.
-- 단어장별 세션 목록과 단어 목록을 볼 수 있습니다.
-- 커스텀 단어장은 수정 및 삭제할 수 있습니다.
-
-### 설정 화면
-
-- 세션당 단어 수를 설정합니다.
-- D-day 사용 여부, 이름, 목표 날짜를 설정합니다.
-- CSV 작성 형식을 확인합니다.
-- 학습 기록을 초기화합니다.
-
-
-## CSV 단어장 형식
-
-CSV 파일은 다음 순서로 작성합니다.
+## CSV 형식
 
 ```csv
 term,meaning,reading,example,exampleMeaning
-apple,사과,apple,This is an apple.,이것은 사과입니다.
-study,공부하다,study,I study English every day.,나는 매일 영어를 공부합니다.
+apple,사과,apple,I eat an apple.,나는 사과를 먹는다.
+study,공부하다,study,I study English every day.,나는 매일 영어를 공부한다.
 ```
 
-필수 항목:
-
-- term: 단어
-- meaning: 뜻
-- reading: 발음
-
-선택 항목:
-
-- example: 예문
-- exampleMeaning: 예문 해석
-
-CSV 파일을 이용하면 시험 단어장, 전공 용어, 스포츠 팀/선수 이름처럼 사용자가 원하는 주제의 단어장을 직접 만들 수 있습니다.
+필수 컬럼은 `term`, `meaning`, `reading`입니다. `example`, `exampleMeaning`은 선택입니다.
 
 ## 개발 환경
 
-- macOS 11
-- Xcode 12.5
-- Swift
-- UIKit
-- iOS Simulator
+- Android Studio
+- Android Gradle Plugin 8.7.3
+- Compile SDK 35
+- Min SDK 23
+- Java
 
-## 기술 특징
+## 검증
 
-- UITabBarController 기반 하단 탭 구조
-- UINavigationController 기반 화면 이동
-- UITableView 기반 단어장 및 단어 목록
-- UIDocumentPickerViewController 기반 CSV 가져오기
-- UIPanGestureRecognizer 기반 카드 스와이프
-- UITapGestureRecognizer 기반 카드 정답 확인
-- UserDefaults와 Codable 기반 로컬 데이터 저장
+Android Studio 또는 JDK/Android SDK가 설정된 터미널에서 다음 명령으로 확인합니다.
 
-## 기대 효과
+```powershell
+.\scripts\verify-android-project.ps1
+gradle testDebugUnitTest
+gradle assembleDebug
+```
 
-VocaFlow는 영어 단어 학습을 더 가볍고 직관적인 경험으로 바꾸는 것을 목표로 합니다.
+`testDebugUnitTest`는 CSV 파서와 복습 큐 삽입 로직을 검증합니다.
 
-사용자는 앱을 켜고 바로 짧은 세션을 시작할 수 있으며, 외운 단어와 모르는 단어를 간단한 스와이프 동작으로 구분할 수 있습니다. 또한 모르는 단어가 자연스럽게 다시 등장하기 때문에 반복 학습 흐름을 유지할 수 있습니다.
+JDK/Gradle이 아직 없는 PC에서는 다음 명령으로 프로젝트 구조와 XML 리소스만 먼저 확인할 수 있습니다.
 
-이를 통해 단어 암기를 단순히 지루한 반복 작업이 아니라, 짧게 시작하고 계속 이어갈 수 있는 학습 루틴으로 만들고자 했습니다.
+```powershell
+.\scripts\verify-android-project.ps1 -SkipGradle
+```
+
+PowerShell 실행 정책으로 막히면 다음처럼 한 번만 우회해서 실행합니다.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\verify-android-project.ps1 -SkipGradle
+```
+
+Android Studio 밖에서 빌드할 때는 `local.properties.example`을 `local.properties`로 복사한 뒤 `sdk.dir`을 실제 Android SDK 경로로 바꿉니다.
+
+현재 작업 환경에는 Java/Gradle/Android SDK 경로가 설정되어 있지 않아 로컬 빌드는 수행하지 못했습니다. Android Studio에서 이 폴더를 열면 Gradle Sync 후 빌드할 수 있도록 프로젝트 파일을 구성했습니다.

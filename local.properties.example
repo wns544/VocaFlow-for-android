@@ -1,0 +1,3 @@
+# Copy this file to local.properties and update sdk.dir when building outside Android Studio.
+# Windows paths should escape backslashes or use forward slashes.
+sdk.dir=C:/Users/YourName/AppData/Local/Android/Sdk

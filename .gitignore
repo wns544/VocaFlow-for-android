@@ -1,15 +1,24 @@
+# Android
+.gradle/
+local.properties
+captures/
+*.iml
+.idea/
+build/
+app/build/
+
+# Legacy iOS/Xcode files kept for migration reference
 DerivedData/
 DerivedData-Xcode12/
 *.xcuserstate
 *.xcuserdatad/
 xcuserdata/
-.DS_Store
-build/
-.build/
 *.ipa
 *.dSYM/
 *.moved-aside
 *.xccheckout
 *.xcscmblueprint
 simulator-*.png
-인수인계서/
+
+# OS
+.DS_Store
